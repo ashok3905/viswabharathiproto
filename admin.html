@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Admin Dashboard</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: rgb(52,164,220);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    padding: 1rem;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Animated background particles */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 60% 30%, rgba(16, 185, 129, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 30% 70%, rgba(236, 72, 153, 0.1) 2px, transparent 2px);
+    background-size: 50px 50px, 80px 80px, 60px 60px, 70px 70px;
+    animation: particleFloat 20s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes particleFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(1deg); }
+    50% { transform: translateY(-20px) rotate(-1deg); }
+    75% { transform: translateY(-10px) rotate(0.5deg); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    box-shadow: 
+        0 20px 25px -5px rgba(0, 0, 0, 0.08),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4, #10b981);
+    background-size: 300% 300%;
+    animation: gradientShift 4s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1e293b, #475569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sections */
+.section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 25px -5px rgba(0, 0, 0, 0.08),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInScale 0.8s ease-out;
+    animation-fill-mode: both;
+}
+
+.section:nth-child(2) { animation-delay: 0.2s; }
+.section:nth-child(3) { animation-delay: 0.4s; }
+.section:nth-child(4) { animation-delay: 0.6s; }
+.section:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.section:hover::before {
+    transform: scaleX(1);
+}
+
+.section h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.section h2::before {
+    content: '📋';
+    font-size: 1.2em;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+    60% { transform: translateY(-3px); }
+}
+
+/* Form styling */
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.95rem;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    transform: translateY(-1px);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Button styling */
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0.25rem;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+    transform: translateY(0px);
+}
+
+/* Primary button */
+button[type="submit"], button:not([class]) {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+button[type="submit"]:hover, button:not([class]):hover {
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+/* History button */
+.history-btn {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+}
+
+.history-btn:hover {
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4) !important;
+}
+
+/* Logout button */
+button[onclick*="index.html"] {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+}
+
+button[onclick*="index.html"]:hover {
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Post items */
+.post-item {
+    background: rgba(248, 250, 252, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(226, 232, 240, 0.5);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #6366f1;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.post-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #6366f1, #8b5cf6);
+    transition: width 0.3s ease;
+}
+
+.post-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.post-item:hover::before {
+    width: 8px;
+}
+
+/* File links */
+.file-link {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.file-link:hover {
+    color: #4f46e5;
+    transform: translateX(3px);
+}
+
+/* Modal styling */
+#historyModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+#historyModal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#historyModal > div {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    padding: 2rem;
+    max-width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+    min-width: 300px;
+    transform: scale(0.9) translateY(50px);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+#historyModal.show > div {
+    transform: scale(1) translateY(0);
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .section {
+        padding: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 0.5rem;
+    }
+    
+    .container {
+        padding: 0;
+    }
+    
+    .header {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+    
+    .section {
+        padding: 1.25rem;
+        border-radius: 16px;
+        margin-bottom: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .header-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    button {
+        padding: 0.875rem 1.25rem;
+        font-size: 0.9rem;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    input, textarea, select {
+        padding: 0.875rem;
+        font-size: 0.95rem;
+    }
+    
+    .post-item {
+        padding: 1.25rem;
+    }
+    
+    #historyModal > div {
+        padding: 1.5rem;
+        border-radius: 16px;
+        min-width: unset;
+        width: 95%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+    
+    .section {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+    }
+    
+    h1 {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+    
+    .section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+    
+    button {
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    input, textarea, select {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+    
+    .post-item {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+    
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+    
+    #historyModal > div {
+        padding: 1rem;
+        border-radius: 12px;
+        width: 98%;
+        max-height: 85%;
+    }
+}
+
+@media (max-width: 320px) {
+    h1 {
+        font-size: 1.4rem;
+    }
+    
+    .section h2 {
+        font-size: 1.2rem;
+    }
+    
+    button {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .section {
+        padding: 0.75rem;
+    }
+    
+    .header {
+        padding: 0.75rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    body::before,
+    body::after {
+        display: none;
+    }
+    
+    .section {
+        background: white;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    button {
+        display: none;
+    }
+}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Admin Dashboard</h1>
+            <div class="header-buttons">
+                <button onclick="showNotificationSection()" style="background: linear-gradient(135deg, #3b82f6, #2563eb) !important;">📢 Notifications</button>
+               
+                <button onclick="showQRGenerator()">QR Code Generator</button>
+                <button onclick="showIssueHallTickets()" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed) !important;">🎫 Hall Tickets Management</button>
+                <button onclick="showViewFeeCertificates()" style="background: linear-gradient(135deg, #f59e0b, #d97706) !important;">💰 View Fee Certificates</button>
+                <button onclick="window.location.href='index.html'">Logout</button>
+            </div>
+        </div>
+
+        <!-- Notification Management Section -->
+        <div class="section" id="notificationSection" style="display: none;">
+            <h2>📢 Notification Management</h2>
+            <div style="background: #f8fafc; border-radius: 15px; padding: 2rem; margin-bottom: 2rem; border: 1px solid #e2e8f0;">
+                
+                <!-- Create Notification Form -->
+                <div style="background: white; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; border: 2px solid #3b82f6;">
+                    <h3 style="color: #3b82f6; margin-bottom: 1.5rem;">✏️ Create New Notification</h3>
+                    <form id="notificationForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="notifTitle">Notification Title:</label>
+                            <input type="text" id="notifTitle" name="title" placeholder="Enter notification title" required maxlength="200" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notifMessage">Message:</label>
+                            <textarea id="notifMessage" name="message" placeholder="Enter notification message" rows="4" required maxlength="1000" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;"></textarea>
+                        </div>
+
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="notifType">Notification Type:</label>
+                                <select id="notifType" name="type" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                                    <option value="general">📌 General</option>
+                                    <option value="urgent">🚨 Urgent</option>
+                                    <option value="info">ℹ️ Information</option>
+                                    <option value="event">📅 Event</option>
+                                    <option value="holiday">🏖️ Holiday</option>
+                                    <option value="exam">📝 Exam</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notifPriority">Priority:</label>
+                                <select id="notifPriority" name="priority" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                                    <option value="low">🟢 Low</option>
+                                    <option value="normal" selected>🟡 Normal</option>
+                                    <option value="high">🟠 High</option>
+                                    <option value="urgent">🔴 Urgent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="notifAudience">Target Audience:</label>
+                                <select id="notifAudience" name="targetAudience" onchange="updateTargetClass()" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                                    <option value="all">👥 Everyone (Faculty + Students)</option>
+                                    <option value="faculty">👩‍🏫 Faculty Only</option>
+                                    <option value="students">🎓 Students Only</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notifTargetClass">Target Class:</label>
+                                <select id="notifTargetClass" name="targetClass" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                                    <option value="all">All Classes</option>
+                                    <option value="nursery">Nursery</option>
+                                    <option value="lkg">LKG</option>
+                                    <option value="ukg">UKG</option>
+                                    <option value="1">Class 1</option>
+                                    <option value="2">Class 2</option>
+                                    <option value="3">Class 3</option>
+                                    <option value="4">Class 4</option>
+                                    <option value="5">Class 5</option>
+                                    <option value="6">Class 6</option>
+                                    <option value="7">Class 7</option>
+                                    <option value="8">Class 8</option>
+                                    <option value="9">Class 9</option>
+                                    <option value="10">Class 10</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="notifFile">Attach File (optional):</label>
+                                <input type="file" id="notifFile" name="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                                <small style="color: #6b7280; font-size: 0.875rem;">Max 10MB - PDF, DOC, DOCX, Images</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notifDays">Display Duration (days):</label>
+                                <input type="number" id="notifDays" name="displayDays" placeholder="Enter number of days" min="1" max="365" required style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                                <small style="color: #6b7280; font-size: 0.875rem;">Notification will auto-expire after this period</small>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <button type="submit" style="background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border: none; padding: 0.875rem 2rem; border-radius: 10px; font-weight: 600; cursor: pointer; flex: 1; font-size: 1rem;">
+                                📤 Send Notification
+                            </button>
+                            <button type="button" onclick="document.getElementById('notificationForm').reset()" style="background: #6b7280; color: white; border: none; padding: 0.875rem 2rem; border-radius: 10px; font-weight: 600; cursor: pointer; flex: 1; font-size: 1rem;">
+                                🔄 Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Notifications Display -->
+                <div style="background: white; border-radius: 12px; padding: 2rem; border: 2px solid #e5e7eb;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 1rem;">
+                        <h3 style="color: #1f2937; margin: 0;">📋 All Notifications</h3>
+                        <div style="display: flex; gap: 1rem;">
+                            <button onclick="loadAllNotifications()" style="background: #10b981; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                                🔄 Refresh
+                            </button>
+                            <button onclick="deleteAllNotifications()" style="background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                                🗑️ Delete All
+                            </button>
+                        </div>
+                    </div>
+                    <div id="notificationsDisplay">
+                        <div style="text-align: center; padding: 3rem; color: #64748b;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">📢</div>
+                            <p>Click "Refresh" to load notifications</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="hideNotificationSection()" style="background: rgba(100, 116, 139, 0.1); color: #64748b; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%;">
+                ✕ Close Notification Section
+            </button>
+        </div>
+
+        <!-- Hall Tickets Management Section -->
+        <div class="section" id="issueHallTicketsSection" style="display: none;">
+            <h2>🎫 Hall Tickets Management</h2>
+            <div style="background: #f8fafc; border-radius: 15px; padding: 2rem; margin-bottom: 2rem; border: 1px solid #e2e8f0;">
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                    <button onclick="showAdminGenerateHallTicket()" style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                        ✏️ Generate Hall Ticket
+                    </button>
+                    <button onclick="loadAllHallTickets()" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                        🔄 Refresh All
+                    </button>
+                    <button onclick="deleteAllHallTickets()" style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                        🗑️ Delete All
+                    </button>
+                    <button onclick="hideIssueHallTicketsSection()" style="background: rgba(100, 116, 139, 0.1); color: #64748b; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                        ✕ Close
+                    </button>
+                </div>
+
+                <!-- Hall Tickets Display -->
+                <div id="hallTicketsDisplay">
+                    <div style="text-align: center; padding: 3rem; color: #64748b;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                        <p>Click "Refresh All" to load hall tickets</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Fee Certificates Section -->
+        <div class="section" id="viewFeeCertSection" style="display: none;">
+            <h2>💰 Fee Certificates (View Only)</h2>
+            <div style="background: #f8fafc; border-radius: 15px; padding: 2rem; margin-bottom: 2rem; border: 1px solid #e2e8f0;">
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem;">
+                    <button onclick="loadFeeCertificates()" style="background: #3b82f6; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                        🔄 Refresh Certificates
+                    </button>
+                    <button onclick="hideViewFeeCertSection()" style="background: rgba(100, 116, 139, 0.1); color: #64748b; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                        ✕ Close
+                    </button>
+                </div>
+
+                <!-- Fee Certificates Display -->
+                <div id="feeCertificatesDisplay">
+                    <div style="text-align: center; padding: 3rem; color: #64748b;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📜</div>
+                        <p>Click "Refresh Certificates" to load fee certificates</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Generate Hall Ticket Modal - Step 1: Basic Details -->
+        <div id="adminGenerateHallTicketModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1001; align-items: center; justify-content: center;">
+            <div style="background: white; padding: 2rem; border-radius: 15px; max-width: 800px; width: 90%; max-height: 90%; overflow-y: auto;" onclick="event.stopPropagation()">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0;">✏️ Generate Hall Ticket</h3>
+                    <button onclick="closeAdminGenerateHallTicketModal()" style="background: #ef4444; color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;">×</button>
+                </div>
+
+                <!-- Step 1: Basic Details -->
+                <div id="hallTicketStep1">
+                    <form id="adminGenerateHallTicketBasicForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminHallExamName">Exam Name:</label>
+                                <input type="text" id="adminHallExamName" name="examName" placeholder="e.g., Mid Term, Final Exam" required maxlength="100">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminHallFromDate">Exam From Date:</label>
+                                <input type="date" id="adminHallFromDate" name="fromDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminHallToDate">Exam To Date:</label>
+                                <input type="date" id="adminHallToDate" name="toDate" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminHallStudentName">Student Name:</label>
+                                <input type="text" id="adminHallStudentName" name="studentName" placeholder="Enter student name" required maxlength="50">
+                            </div>
+                            <div class="form-group">
+                                <label for="adminHallStudentRoll">Roll Number:</label>
+                                <input type="number" id="adminHallStudentRoll" name="studentRoll" placeholder="Enter roll number" min="1" max="999" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminHallStudentClass">Class:</label>
+                                <select id="adminHallStudentClass" name="studentClass" required>
+                                    <option value="">Select class...</option>
+                                    <option value="nursery">Nursery</option>
+                                    <option value="lkg">LKG</option>
+                                    <option value="ukg">UKG</option>
+                                    <option value="1">Class 1</option>
+                                    <option value="2">Class 2</option>
+                                    <option value="3">Class 3</option>
+                                    <option value="4">Class 4</option>
+                                    <option value="5">Class 5</option>
+                                    <option value="6">Class 6</option>
+                                    <option value="7">Class 7</option>
+                                    <option value="8">Class 8</option>
+                                    <option value="9">Class 9</option>
+                                    <option value="10">Class 10</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminHallRemarks">Instructions/Remarks:</label>
+                            <textarea id="adminHallRemarks" name="remarks" placeholder="Enter any special instructions or remarks" rows="3" maxlength="500"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <button type="submit" style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; flex: 1;">
+                                Next: Schedule Exams →
+                            </button>
+                            <button type="button" onclick="closeAdminGenerateHallTicketModal()" style="background: #ef4444; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; flex: 1;">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Exam Schedule -->
+                <div id="hallTicketStep2" style="display: none;">
+                    <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid #0ea5e9;">
+                        <p style="margin: 0; font-weight: 600; color: #0369a1;">📅 Configure exam schedule for each date</p>
+                    </div>
+                    <div id="examScheduleContainer"></div>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <button type="button" onclick="goBackToStep1()" style="background: #6b7280; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; flex: 1;">
+                            ← Back
+                        </button>
+                        <button type="button" onclick="submitAdminHallTicket()" style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; flex: 1;">
+                            ✏️ Create Hall Ticket
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code Generator Section -->
+        <div class="section" id="qrSection" style="display: none;">
+            <h2>QR Code Generator</h2>
+            <div class="qr-generator" style="background: #f8fafc; border-radius: 15px; padding: 2rem; margin-bottom: 2rem; border: 1px solid #e2e8f0;">
+                <div class="form-group">
+                    <label for="qrType">Select QR Type:</label>
+                    <select id="qrType" class="form-input" onchange="updateQRForm()" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                        <option value="">Choose QR type...</option>
+                        <option value="common">Common Login QR</option>
+                        <option value="nursery">Nursery Student</option>
+                        <option value="lkg">LKG Student</option>
+                        <option value="ukg">UKG Student</option>
+                        <option value="classes">Class Students (1-10)</option>
+                    </select>
+                </div>
+                <div id="studentQRForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="qrStudentCode">Student Code:</label>
+                        <input type="text" id="qrStudentCode" class="form-input" placeholder="Enter student code" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                    </div>
+                    <div class="form-group">
+                        <label for="qrStudentName">Student Name (Optional):</label>
+                        <input type="text" id="qrStudentName" class="form-input" placeholder="e.g., John Doe" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button type="button" onclick="generateQRCode()">Generate QR Code</button>
+                    <button type="button" onclick="hideQRGenerator()" style="background: rgba(100, 116, 139, 0.1) !important; color: #64748b !important; box-shadow: none !important;">Close QR Generator</button>
+                </div>
+            </div>
+            <!-- QR Code Display -->
+            <div id="qrDisplay" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;"></div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border-radius:5px; max-width:80%; max-height:80%; overflow-y:auto;">
+            <h3>Admin History (Last 30 Days)</h3>
+            <div id="historyContent"></div>
+            <button onclick="closeHistory()">Close</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script>
+        const API_BASE = window.location.origin + '/api';
+        let allHallTickets = [];
+        let adminHallTicketData = {};
+        let adminExamSchedule = [];
+        let allNotifications = [];
+
+        // Notification function
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 2000;
+                padding: 1rem;
+                border-radius: 8px;
+                color: white;
+                font-weight: 600;
+                background: ${type === 'success' ? '#10b981' : type === 'warning' ? '#f59e0b' : type === 'info' ? '#3b82f6' : '#ef4444'};
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                }
+            }, 4000);
+        }
+
+        // Generate Student Code
+        function generateStudentCode(classCode, rollNum) {
+            const classStr = classCode.toString().toLowerCase();
+            const rollNumber = parseInt(rollNum);
+            if (classStr === 'nursery' && rollNumber >= 1 && rollNumber <= 999) {
+                return `CB25N${rollNumber.toString().padStart(3, '0')}`;
+            } else if (classStr === 'lkg' && rollNumber >= 1 && rollNumber <= 999) {
+                return `CB25L${rollNumber.toString().padStart(3, '0')}`;
+            } else if (classStr === 'ukg' && rollNumber >= 1 && rollNumber <= 999) {
+                return `CB25U${rollNumber.toString().padStart(3, '0')}`;
+            } else {
+                const classNum = parseInt(classCode);
+                if (classNum >= 1 && classNum <= 10 && rollNumber >= 1 && rollNumber <= 60) {
+                    const formattedClass = classNum.toString().padStart(2, '0');
+                    return `CB25-${formattedClass}-${rollNumber}`;
+                }
+            }
+            return null;
+        }
+
+        // ===== NOTIFICATION SYSTEM FUNCTIONS =====
+        
+        function showNotificationSection() {
+            document.getElementById('notificationSection').style.display = 'block';
+            document.getElementById('notificationSection').scrollIntoView({ behavior: 'smooth' });
+            loadAllNotifications();
+        }
+
+        function hideNotificationSection() {
+            document.getElementById('notificationSection').style.display = 'none';
+        }
+
+        function updateTargetClass() {
+            const audience = document.getElementById('notifAudience').value;
+            const targetClassSelect = document.getElementById('notifTargetClass');
+            
+            if (audience === 'faculty') {
+                targetClassSelect.value = 'all';
+                targetClassSelect.disabled = true;
+            } else {
+                targetClassSelect.disabled = false;
+            }
+        }
+
+        // Submit notification form
+        document.getElementById('notificationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            try {
+                const response = await fetch(`${API_BASE}/admin/notifications`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification('Notification sent successfully to all recipients!');
+                    this.reset();
+                    loadAllNotifications();
+                } else {
+                    showNotification('Error: ' + (result.error || 'Failed to send notification'), 'error');
+                }
+            } catch (error) {
+                console.error('Error sending notification:', error);
+                showNotification('Network error: ' + error.message, 'error');
+            }
+        });
+
+        async function loadAllNotifications() {
+            try {
+                const response = await fetch(`${API_BASE}/admin/notifications`);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                allNotifications = await response.json();
+                displayNotifications();
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+                document.getElementById('notificationsDisplay').innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #ef4444;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+                        <p>Error loading notifications: ${error.message}</p>
+                        <button onclick="loadAllNotifications()" style="margin-top: 1rem; background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Retry</button>
+                    </div>
+                `;
+                showNotification('Error loading notifications: ' + error.message, 'error');
+            }
+        }
+
+        function displayNotifications() {
+            const container = document.getElementById('notificationsDisplay');
+            
+            if (!allNotifications || allNotifications.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #64748b;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📢</div>
+                        <p>No notifications available</p>
+                        <p style="font-size: 0.875rem; color: #9ca3af; margin-top: 0.5rem;">Created notifications will appear here</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 1rem;">';
+
+            allNotifications.forEach(notif => {
+                const createdDate = new Date(notif.createdAt).toLocaleString('en-IN');
+                const expiryDate = notif.expiryDate ? new Date(notif.expiryDate).toLocaleString('en-IN') : 'No expiry';
+                
+                const typeColors = {
+                    general: '#6b7280',
+                    urgent: '#ef4444',
+                    info: '#3b82f6',
+                    event: '#8b5cf6',
+                    holiday: '#10b981',
+                    exam: '#f59e0b'
+                };
+                
+                const priorityColors = {
+                    low: '#10b981',
+                    normal: '#f59e0b',
+                    high: '#f97316',
+                    urgent: '#ef4444'
+                };
+                
+                const typeColor = typeColors[notif.type] || '#6b7280';
+                const priorityColor = priorityColors[notif.priority] || '#f59e0b';
+                
+                const audienceDisplay = notif.targetAudience === 'all' ? '👥 Everyone' : 
+                                       notif.targetAudience === 'faculty' ? '👩‍🏫 Faculty' : 
+                                       '🎓 Students';
+                
+                const classDisplay = notif.targetClass === 'all' ? 'All Classes' : 
+                                    notif.targetClass === 'nursery' ? 'Nursery' :
+                                    notif.targetClass === 'lkg' ? 'LKG' :
+                                    notif.targetClass === 'ukg' ? 'UKG' :
+                                    `Class ${notif.targetClass}`;
+
+                html += `
+                    <div style="background: #f8fafc; border-left: 4px solid ${typeColor}; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                            <div style="flex: 1;">
+                                <h4 style="margin: 0 0 0.5rem 0; color: #1f2937; font-size: 1.125rem;">${notif.title}</h4>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                                    <span style="background: ${typeColor}; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">${notif.type}</span>
+                                    <span style="background: ${priorityColor}; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">${notif.priority}</span>
+                                    <span style="background: #6366f1; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">${audienceDisplay}</span>
+                                    <span style="background: #8b5cf6; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">${classDisplay}</span>
+                                </div>
+                            </div>
+                            <button onclick="deleteNotification('${notif.id}')" style="background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.875rem; cursor: pointer; font-weight: 600; white-space: nowrap;">
+                                🗑️ Delete
+                            </button>
+                        </div>
+                        <p style="margin: 0 0 1rem 0; color: #4b5563; line-height: 1.6;">${notif.message}</p>
+                        ${notif.file ? `
+                            <div style="background: white; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; border: 1px solid #e5e7eb;">
+                                <span style="color: #6b7280; font-size: 0.875rem;">📎 Attachment: </span>
+                                <a href="${notif.file}" target="_blank" style="color: #3b82f6; text-decoration: none; font-weight: 600;">${notif.fileName || 'View File'}</a>
+                            </div>
+                        ` : ''}
+                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: #6b7280;">
+                            <span>📅 Created: ${createdDate}</span>
+                            <span>⏰ Expires: ${expiryDate}</span>
+                        </div>
+                        ${notif.readBy && notif.readBy.length > 0 ? `
+                            <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #e5e7eb;">
+                                <span style="font-size: 0.875rem; color: #6b7280;">✓ Read by ${notif.readBy.length} user(s)</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        async function deleteNotification(notificationId) {
+            if (!confirm('Are you sure you want to delete this notification?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/admin/notifications/${notificationId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification('Notification deleted successfully!');
+                    loadAllNotifications();
+                } else {
+                    showNotification('Error: ' + (result.error || 'Failed to delete notification'), 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting notification:', error);
+                showNotification('Error deleting notification: ' + error.message, 'error');
+            }
+        }
+
+        async function deleteAllNotifications() {
+            if (!confirm('Are you sure you want to delete ALL notifications? This action cannot be undone.')) {
+                return;
+            }
+            
+            if (!confirm('This will permanently delete all notifications. Click OK to confirm deletion.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/admin/delete-all-notifications`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    showNotification('All notifications deleted successfully!');
+                    allNotifications = [];
+                    displayNotifications();
+                } else {
+                    showNotification('Error: ' + (result.error || 'Failed to delete notifications'), 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting all notifications:', error);
+                showNotification('Error deleting all notifications: ' + error.message, 'error');
+            }
+        }
+
+        // ===== HALL TICKETS FUNCTIONS =====
+        
+        function showIssueHallTickets() {
+            document.getElementById('issueHallTicketsSection').style.display = 'block';
+            document.getElementById('issueHallTicketsSection').scrollIntoView({ behavior: 'smooth' });
+            loadAllHallTickets();
+        }
+
+        function hideIssueHallTicketsSection() {
+            document.getElementById('issueHallTicketsSection').style.display = 'none';
+        }
+
+        async function deleteAllHallTickets() {
+            if (!confirm('Are you sure you want to delete ALL hall tickets? This action cannot be undone.')) {
+                return;
+            }
+            
+            if (!confirm('This will permanently delete all hall tickets. Click OK to confirm deletion.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/admin/delete-all-hall-tickets`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                if (result.success) {
+                    showNotification('All hall tickets deleted successfully!');
+                    allHallTickets = [];
+                    displayHallTicketsTable();
+                } else {
+                    showNotification('Error: ' + (result.error || 'Failed to delete hall tickets'), 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting all hall tickets:', error);
+                showNotification('Error deleting all hall tickets: ' + error.message, 'error');
+            }
+        }
+
+        async function deleteHallTicket(hallTicketId) {
+            if (!confirm('Are you sure you want to delete this hall ticket? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/admin/delete-hall-ticket/${hallTicketId}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                if (result.success) {
+                    showNotification('Hall ticket deleted successfully!');
+                    allHallTickets = allHallTickets.filter(ticket => ticket.hallTicketId !== hallTicketId);
+                    displayHallTicketsTable();
+                } else {
+                    showNotification('Error: ' + (result.error || 'Failed to delete hall ticket'), 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting hall ticket:', error);
+                showNotification('Error deleting hall ticket: ' + error.message, 'error');
+            }
+        }
+
+        async function loadAllHallTickets() {
+            try {
+                const response = await fetch(`${API_BASE}/admin/hall-tickets`);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                allHallTickets = await response.json();
+                displayHallTicketsTable();
+            } catch (error) {
+                console.error('Error loading hall tickets:', error);
+                document.getElementById('hallTicketsDisplay').innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #ef4444;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+                        <p>Error loading hall tickets: ${error.message}</p>
+                        <button onclick="loadAllHallTickets()" style="margin-top: 1rem; background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Retry</button>
+                    </div>
+                `;
+                showNotification('Error loading hall tickets: ' + error.message, 'error');
+            }
+        }
+
+        function displayHallTicketsTable() {
+            const container = document.getElementById('hallTicketsDisplay');
+            if (!allHallTickets || allHallTickets.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #64748b;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                        <p>No hall tickets available yet</p>
+                        <p style="font-size: 0.875rem; color: #9ca3af; margin-top: 0.5rem;">Hall tickets from receptionist and admin will appear here</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const groupedByClass = {};
+            allHallTickets.forEach(ticket => {
+                const classKey = ticket.studentClass || 'Unknown';
+                if (!groupedByClass[classKey]) {
+                    groupedByClass[classKey] = [];
+                }
+                groupedByClass[classKey].push(ticket);
+            });
+
+            let html = '';
+            const sortedClasses = Object.keys(groupedByClass).sort((a, b) => {
+                const classOrder = ['nursery', 'lkg', 'ukg', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+                const aIndex = classOrder.indexOf(a.toLowerCase());
+                const bIndex = classOrder.indexOf(b.toLowerCase());
+                if (aIndex === -1) return 1;
+                if (bIndex === -1) return -1;
+                return aIndex - bIndex;
+            });
+
+            sortedClasses.forEach(classCode => {
+                const classDisplay = classCode === 'nursery' ? 'Nursery' : 
+                                  classCode === 'lkg' ? 'LKG' : 
+                                  classCode === 'ukg' ? 'UKG' : 
+                                  `Class ${classCode}`;
+
+                const sortedTickets = groupedByClass[classCode].sort((a, b) => 
+                    parseInt(a.studentRoll) - parseInt(b.studentRoll)
+                );
+
+                html += `
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white; padding: 1rem; margin: 0 0 1rem 0; border-radius: 8px;">${classDisplay}</h3>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: #f8fafc;">
+                                        <th style="padding: 0.75rem; text-align: left; border: 1px solid #e5e7eb; font-weight: 600;">Student</th>
+                                        <th style="padding: 0.75rem; text-align: center; border: 1px solid #e5e7eb; font-weight: 600;">Roll</th>
+                                        <th style="padding: 0.75rem; text-align: left; border: 1px solid #e5e7eb; font-weight: 600;">Exam Name</th>
+                                        <th style="padding: 0.75rem; text-align: left; border: 1px solid #e5e7eb; font-weight: 600;">Exam Period</th>
+                                        <th style="padding: 0.75rem; text-align: left; border: 1px solid #e5e7eb; font-weight: 600;">Source</th>
+                                        <th style="padding: 0.75rem; text-align: center; border: 1px solid #e5e7eb; font-weight: 600;">Status</th>
+                                        <th style="padding: 0.75rem; text-align: center; border: 1px solid #e5e7eb; font-weight: 600;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                `;
+
+                sortedTickets.forEach(ticket => {
+                    const isIssued = ticket.status === 'issued';
+                    const statusColor = isIssued ? '#10b981' : '#f59e0b';
+                    const statusBg = isIssued ? '#f0fdf4' : '#fef3c7';
+                    const statusDisplay = isIssued ? 'Issued' : 'Pending';
+                    const fromDate = new Date(ticket.fromDate).toLocaleDateString('en-IN');
+                    const toDate = new Date(ticket.toDate).toLocaleDateString('en-IN');
+                    const source = ticket.issuedBy === 'receptionist' ? 'Receptionist' : 'Admin';
+                    const sourceColor = ticket.issuedBy === 'receptionist' ? '#3b82f6' : '#10b981';
+
+                    html += `
+                        <tr>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">${ticket.studentName}</td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: center; font-weight: 600;">${ticket.studentRoll}</td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">${ticket.examName}</td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">${fromDate} to ${toDate}</td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">
+                                <span style="background: ${sourceColor}20; color: ${sourceColor}; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">${source}</span>
+                            </td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: center;">
+                                <span style="background: ${statusBg}; color: ${statusColor}; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">${statusDisplay}</span>
+                            </td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: center;">
+                                <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center; flex-wrap: wrap;">
+                                    ${!isIssued ? 
+                                        `<button onclick="issueHallTicketToStudent('${ticket.hallTicketId}', '${ticket.studentCode}')" style="background: #10b981; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600; white-space: nowrap;">Issue</button>` : 
+                                        '<span style="color: #10b981; font-weight: 600; font-size: 0.75rem;">✓ Issued</span>'
+                                    }
+                                    <button onclick="downloadHallTicket('${ticket.hallTicketId}')" style="background: #3b82f6; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600; white-space: nowrap;">Download</button>
+                                    <button onclick="deleteHallTicket('${ticket.hallTicketId}')" style="background: #ef4444; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600; white-space: nowrap;">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                html += `</tbody></table></div></div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function downloadHallTicket(hallTicketId) {
+            try {
+                const ticket = allHallTickets.find(t => t.hallTicketId === hallTicketId);
+                if (!ticket) {
+                    showNotification('Hall ticket not found', 'error');
+                    return;
+                }
+
+                const currentDate = new Date().toLocaleDateString('en-IN');
+                const fromDate = new Date(ticket.fromDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+                const toDate = new Date(ticket.toDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+                let examScheduleHTML = '';
+                if (ticket.examSchedule && Array.isArray(ticket.examSchedule)) {
+                    examScheduleHTML = `
+                        <div class="certificate-section">
+                            <h3>EXAM SCHEDULE</h3>
+                            <table class="certificate-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Exam Name</th>
+                                        <th>Timing</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+                    
+                    ticket.examSchedule.forEach(schedule => {
+                        const scheduleDate = new Date(schedule.date).toLocaleDateString('en-IN', { 
+                            weekday: 'long', 
+                            day: '2-digit', 
+                            month: 'short', 
+                            year: 'numeric' 
+                        });
+                        
+                        schedule.exams.forEach((exam, index) => {
+                            examScheduleHTML += `
+                                <tr>
+                                    ${index === 0 ? `<td rowspan="${schedule.exams.length}" style="vertical-align: middle; font-weight: bold;">${scheduleDate}</td>` : ''}
+                                    <td>${exam.examName}</td>
+                                    <td>${exam.timing}</td>
+                                </tr>`;
+                        });
+                    });
+                    
+                    examScheduleHTML += `</tbody></table></div>`;
+                }
+
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(`
+                    <html>
+                        <head>
+                            <title>Hall Ticket - ${ticket.studentName}</title>
+                            <style>
+                                body { font-family: 'Times New Roman', serif; margin: 0; padding: 20px; background: white; }
+                                .certificate-container { border: 3px solid #2c3e50; padding: 40px; background: white; }
+                                .certificate-header { border-bottom: 3px solid #2c3e50; padding-bottom: 20px; margin-bottom: 30px; text-align: center; }
+                                .header-content { display: flex; align-items: center; gap: 30px; margin-bottom: 20px; }
+                                .school-logo { width: 120px; height: 120px; object-fit: contain; border-radius: 10px; flex-shrink: 0; }
+                                .school-info { flex: 1; text-align: left; }
+                                .school-name { font-size: 28px; font-weight: bold; margin: 0; color: #2c3e50; }
+                                .school-address { margin: 10px 0; font-size: 14px; color: #666; }
+                                .certificate-title { font-size: 24px; color: #2c3e50; margin: 20px 0 0 0; text-align: center; text-decoration: underline; }
+                                .certificate-section { margin-bottom: 25px; }
+                                .certificate-section h3 { border-bottom: 2px solid #2c3e50; padding-bottom: 5px; color: #2c3e50; }
+                                .certificate-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                                .certificate-table th, .certificate-table td { border: 1px solid #2c3e50; padding: 12px; text-align: left; }
+                                .certificate-table th { background-color: #ecf0f1; font-weight: bold; }
+                                .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+                                .info-item { padding: 8px 0; }
+                                .info-label { font-weight: bold; color: #2c3e50; }
+                                .info-value { color: #34495e; margin-top: 3px; }
+                                .certificate-footer { text-align: right; margin-top: 40px; }
+                                .signature-line { border-top: 2px solid #2c3e50; width: 200px; margin: 0 0 5px auto; }
+                                .signature-text { margin: 5px 0; font-size: 12px; }
+                                .instructions-box { background: #f8f9fa; border: 2px solid #dee2e6; padding: 15px; border-radius: 8px; margin-top: 20px; }
+                                .instructions-box h4 { margin: 0 0 10px 0; color: #2c3e50; }
+                                .instructions-box ul { margin: 5px 0; padding-left: 20px; }
+                                .instructions-box li { margin: 5px 0; }
+                                @media print { body { padding: 0; } }
+                            </style>
+                        </head>
+                        <body>
+                            <div class="certificate-container">
+                                <div class="certificate-header">
+                                    <div class="header-content">
+                                        <img src="logo.png" alt="School Logo" class="school-logo" onerror="this.style.display='none'">
+                                        <div class="school-info">
+                                            <h1 class="school-name">VISWA BHARATHI HIGH SCHOOL</h1>
+                                            <p class="school-address">NEHRU ROAD, PRODDATUR-516 360. Kadapa Dist. (A.P.)</p>
+                                            <p class="school-address">Cell: 6301444214, 8555950709</p>
+                                        </div>
+                                    </div>
+                                    <h2 class="certificate-title">HALL TICKET</h2>
+                                </div>
+                                <div class="certificate-body">
+                                    <div class="certificate-section">
+                                        <div class="info-grid">
+                                            <div class="info-item">
+                                                <div class="info-label">Hall Ticket No:</div>
+                                                <div class="info-value">${ticket.hallTicketId}</div>
+                                            </div>
+                                            <div class="info-item">
+                                                <div class="info-label">Date of Issue:</div>
+                                                <div class="info-value">${currentDate}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="certificate-section">
+                                        <h3>STUDENT DETAILS</h3>
+                                        <div class="info-grid">
+                                            <div class="info-item">
+                                                <div class="info-label">Student Name:</div>
+                                                <div class="info-value">${ticket.studentName}</div>
+                                            </div>
+                                            <div class="info-item">
+                                                <div class="info-label">Student Code:</div>
+                                                <div class="info-value">${ticket.studentCode}</div>
+                                            </div>
+                                            <div class="info-item">
+                                                <div class="info-label">Class:</div>
+                                                <div class="info-value">${ticket.studentClass === 'nursery' ? 'Nursery' : ticket.studentClass === 'lkg' ? 'LKG' : ticket.studentClass === 'ukg' ? 'UKG' : 'Class ' + ticket.studentClass}</div>
+                                            </div>
+                                            <div class="info-item">
+                                                <div class="info-label">Roll Number:</div>
+                                                <div class="info-value">${ticket.studentRoll}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="certificate-section">
+                                        <h3>EXAMINATION DETAILS</h3>
+                                        <div class="info-grid">
+                                            <div class="info-item">
+                                                <div class="info-label">Examination Name:</div>
+                                                <div class="info-value">${ticket.examName}</div>
+                                            </div>
+                                            <div class="info-item">
+                                                <div class="info-label">Examination Period:</div>
+                                                <div class="info-value">${fromDate} to ${toDate}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    ${examScheduleHTML}
+
+                                    ${ticket.remarks ? `
+                                    <div class="certificate-section">
+                                        <h3>INSTRUCTIONS / REMARKS</h3>
+                                        <p>${ticket.remarks}</p>
+                                    </div>
+                                    ` : ''}
+
+                                    <div class="instructions-box">
+                                        <h4>IMPORTANT INSTRUCTIONS:</h4>
+                                        <ul>
+                                            <li>Students must bring this Hall Ticket to the examination hall.</li>
+                                            <li>Entry without Hall Ticket will not be permitted.</li>
+                                            <li>Students should report 15 minutes before the exam starts.</li>
+                                            <li>Mobile phones and electronic devices are strictly prohibited.</li>
+                                            <li>Students must follow all examination rules and regulations.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="certificate-footer">
+                                        <div class="signature-line"></div>
+                                        <p class="signature-text">Principal</p>
+                                        <p class="signature-text"><strong>Viswabharathi School</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </body>
+                    </html>
+                `);
+                printWindow.document.close();
+                setTimeout(() => printWindow.print(), 250);
+            } catch (error) {
+                console.error('Error downloading hall ticket:', error);
+                showNotification('Error generating hall ticket download', 'error');
+            }
+        }
+
+        function showAdminGenerateHallTicket() {
+            document.getElementById('adminGenerateHallTicketModal').style.display = 'flex';
+            document.getElementById('hallTicketStep1').style.display = 'block';
+            document.getElementById('hallTicketStep2').style.display = 'none';
+            adminHallTicketData = {};
+            adminExamSchedule = [];
+        }
+
+        function closeAdminGenerateHallTicketModal() {
+            document.getElementById('adminGenerateHallTicketModal').style.display = 'none';
+            document.getElementById('adminGenerateHallTicketBasicForm').reset();
+            document.getElementById('hallTicketStep1').style.display = 'block';
+            document.getElementById('hallTicketStep2').style.display = 'none';
+            adminHallTicketData = {};
+            adminExamSchedule = [];
+        }
+
+        function goBackToStep1() {
+            document.getElementById('hallTicketStep1').style.display = 'block';
+            document.getElementById('hallTicketStep2').style.display = 'none';
+        }
+
+        document.getElementById('adminGenerateHallTicketBasicForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const fromDate = new Date(formData.get('fromDate'));
+            const toDate = new Date(formData.get('toDate'));
+            
+            if (toDate < fromDate) {
+                showNotification('End date cannot be before start date', 'error');
+                return;
+            }
+            
+            const studentClass = formData.get('studentClass');
+            const studentRoll = formData.get('studentRoll');
+            
+            adminHallTicketData = {
+                examName: formData.get('examName'),
+                fromDate: formData.get('fromDate'),
+                toDate: formData.get('toDate'),
+                studentName: formData.get('studentName'),
+                studentRoll: studentRoll,
+                studentClass: studentClass,
+                studentCode: generateStudentCode(studentClass, studentRoll),
+                remarks: formData.get('remarks') || ''
+            };
+            
+            generateAdminExamScheduleForm(fromDate, toDate);
+            document.getElementById('hallTicketStep1').style.display = 'none';
+            document.getElementById('hallTicketStep2').style.display = 'block';
+        });
+
+        function generateAdminExamScheduleForm(fromDate, toDate) {
+            const container = document.getElementById('examScheduleContainer');
+            container.innerHTML = '';
+            
+            const dates = [];
+            const currentDate = new Date(fromDate);
+            
+            while (currentDate <= toDate) {
+                dates.push(new Date(currentDate));
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            dates.forEach((date, index) => {
+                const dateStr = date.toISOString().split('T')[0];
+                const displayDate = date.toLocaleDateString('en-IN', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                const dateSection = document.createElement('div');
+                dateSection.style.cssText = 'background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem;';
+                dateSection.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h4 style="margin: 0; color: #1f2937;">📅 ${displayDate}</h4>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button type="button" onclick="setAdminExamCount('${dateStr}', 1)" 
+                                class="admin-exam-count-btn" data-date="${dateStr}" data-count="1"
+                                style="padding: 0.5rem 1rem; border: 2px solid #3b82f6; background: white; color: #3b82f6; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                                1 Exam
+                            </button>
+                            <button type="button" onclick="setAdminExamCount('${dateStr}', 2)" 
+                                class="admin-exam-count-btn" data-date="${dateStr}" data-count="2"
+                                style="padding: 0.5rem 1rem; border: 2px solid #3b82f6; background: white; color: #3b82f6; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                                2 Exams
+                            </button>
+                        </div>
+                    </div>
+                    <div id="admin-exams-${dateStr}" style="display: none; margin-top: 1rem;"></div>
+                `;
+                
+                container.appendChild(dateSection);
+            });
+        }
+
+        function setAdminExamCount(dateStr, count) {
+            const buttons = document.querySelectorAll(`button[data-date="${dateStr}"]`);
+            buttons.forEach(btn => {
+                if (parseInt(btn.dataset.count) === count) {
+                    btn.style.background = '#3b82f6';
+                    btn.style.color = 'white';
+                } else {
+                    btn.style.background = 'white';
+                    btn.style.color = '#3b82f6';
+                }
+            });
+            
+            const examsContainer = document.getElementById(`admin-exams-${dateStr}`);
+            examsContainer.style.display = 'block';
+            examsContainer.innerHTML = '';
+            
+            for (let i = 1; i <= count; i++) {
+                const examDiv = document.createElement('div');
+                examDiv.style.cssText = 'background: white; padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem; border: 1px solid #cbd5e1;';
+                examDiv.innerHTML = `
+                    <h5 style="margin: 0 0 0.75rem 0; color: #475569;">${count === 1 ? 'Exam Details' : i === 1 ? '🌅 Forenoon Exam' : '🌆 Afternoon Exam'}</h5>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label style="display: block; margin-bottom: 0.25rem; font-size: 0.875rem; color: #475569;">Exam Name:</label>
+                            <input type="text" 
+                                id="adminExamName-${dateStr}-${i}" 
+                                placeholder="e.g., Mathematics, Science" 
+                                required
+                                style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 0.25rem; font-size: 0.875rem; color: #475569;">Timing:</label>
+                            <input type="text" 
+                                id="adminExamTiming-${dateStr}-${i}" 
+                                placeholder="e.g., 9:00 AM - 12:00 PM" 
+                                required
+                                style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px;">
+                        </div>
+                    </div>
+                `;
+                examsContainer.appendChild(examDiv);
+            }
+        }
+
+        async function submitAdminHallTicket() {
+            try {
+                adminExamSchedule = [];
+                const fromDate = new Date(adminHallTicketData.fromDate);
+                const toDate = new Date(adminHallTicketData.toDate);
+                
+                const dates = [];
+                const currentDate = new Date(fromDate);
+                
+                while (currentDate <= toDate) {
+                    dates.push(new Date(currentDate));
+                    currentDate.setDate(currentDate.getDate() + 1);
+                }
+                
+                for (const date of dates) {
+                    const dateStr = date.toISOString().split('T')[0];
+                    const examsContainer = document.getElementById(`admin-exams-${dateStr}`);
+                    
+                    if (!examsContainer || examsContainer.style.display === 'none') {
+                        showNotification(`Please configure exams for ${date.toLocaleDateString('en-IN')}`, 'error');
+                        return;
+                    }
+                    
+                    const examInputs = examsContainer.querySelectorAll('input[id^="adminExamName-"]');
+                    if (examInputs.length === 0) {
+                        showNotification(`Please add exam details for ${date.toLocaleDateString('en-IN')}`, 'error');
+                        return;
+                    }
+                    
+                    const dateExams = [];
+                    for (let i = 1; i <= examInputs.length; i++) {
+                        const examName = document.getElementById(`adminExamName-${dateStr}-${i}`);
+                        const examTiming = document.getElementById(`adminExamTiming-${dateStr}-${i}`);
+                        
+                        if (!examName || !examName.value.trim()) {
+                            showNotification(`Please enter exam name for ${date.toLocaleDateString('en-IN')}`, 'error');
+                            return;
+                        }
+                        
+                        if (!examTiming || !examTiming.value.trim()) {
+                            showNotification(`Please enter exam timing for ${date.toLocaleDateString('en-IN')}`, 'error');
+                            return;
+                        }
+                        
+                        dateExams.push({
+                            examName: examName.value.trim(),
+                            timing: examTiming.value.trim()
+                        });
+                    }
+                    
+                    adminExamSchedule.push({
+                        date: dateStr,
+                        exams: dateExams
+                    });
+                }
+
+                if (!adminHallTicketData.studentCode) {
+                    showNotification('Invalid class or roll number combination', 'error');
+                    return;
+                }
+
+                const hallTicketData = {
+                    hallTicketId: `HT_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                    examName: adminHallTicketData.examName,
+                    fromDate: adminHallTicketData.fromDate,
+                    toDate: adminHallTicketData.toDate,
+                    studentName: adminHallTicketData.studentName,
+                    studentRoll: adminHallTicketData.studentRoll,
+                    studentClass: adminHallTicketData.studentClass,
+                    studentCode: adminHallTicketData.studentCode,
+                    examSchedule: adminExamSchedule,
+                    remarks: adminHallTicketData.remarks,
+                    issuedBy: 'admin',
+                    createdAt: new Date().toISOString(),
+                    status: 'pending'
+                };
+
+                const response = await fetch(`${API_BASE}/admin/create-hall-ticket`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(hallTicketData)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                if (result.success) {
+                    showNotification('Hall Ticket created successfully!');
+                    closeAdminGenerateHallTicketModal();
+                    loadAllHallTickets();
+                } else {
+                    showNotification('Error: ' + (result.error || 'Failed to create hall ticket'), 'error');
+                }
+            } catch (error) {
+                console.error('Error creating hall ticket:', error);
+                showNotification('Error creating hall ticket: ' + error.message, 'error');
+            }
+        }
+
+        async function issueHallTicketToStudent(hallTicketId, studentCode) {
+            if (!confirm('Are you sure you want to issue this hall ticket to the student?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/admin/issue-hall-ticket`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        hallTicketId: hallTicketId,
+                        studentCode: studentCode,
+                        issuedDate: new Date().toISOString()
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                if (result.success) {
+                    showNotification('Hall Ticket issued to student successfully!');
+                    loadAllHallTickets();
+                } else {
+                    showNotification('Error: ' + (result.error || 'Failed to issue hall ticket'), 'error');
+                }
+            } catch (error) {
+                console.error('Error issuing hall ticket:', error);
+                showNotification('Error issuing hall ticket: ' + error.message, 'error');
+            }
+        }
+
+        // ===== FEE CERTIFICATES FUNCTIONS =====
+        
+        function showViewFeeCertificates() {
+            document.getElementById('viewFeeCertSection').style.display = 'block';
+            document.getElementById('viewFeeCertSection').scrollIntoView({ behavior: 'smooth' });
+            loadFeeCertificates();
+        }
+
+        function hideViewFeeCertSection() {
+            document.getElementById('viewFeeCertSection').style.display = 'none';
+        }
+
+        async function loadFeeCertificates() {
+            try {
+                const response = await fetch(`${API_BASE}/admin/fee-certificates`);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                const data = await response.json();
+                displayFeeCertificates(data);
+            } catch (error) {
+                console.error('Error loading fee certificates:', error);
+                document.getElementById('feeCertificatesDisplay').innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #ef4444;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+                        <p>Error loading fee certificates: ${error.message}</p>
+                        <button onclick="loadFeeCertificates()" style="margin-top: 1rem; background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Retry</button>
+                    </div>
+                `;
+                showNotification('Error loading fee certificates: ' + error.message, 'error');
+            }
+        }
+
+        function displayFeeCertificates(groupedData) {
+            const container = document.getElementById('feeCertificatesDisplay');
+            if (!groupedData || Object.keys(groupedData).length === 0 || Object.values(groupedData).every(year => Object.keys(year).length === 0)) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #64748b;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📜</div>
+                        <p>No fee certificates received from receptionist yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            Object.keys(groupedData).sort((a, b) => b.localeCompare(a)).forEach(year => {
+                html += `<div style="margin-bottom: 2rem;">
+                    <h3 style="background: linear-gradient(135deg, #6366f1, #4f46e5); color: white; padding: 1rem; margin: 0 0 1rem 0; border-radius: 8px;">Academic Year: ${year}</h3>`;
+
+                const sortedClasses = Object.keys(groupedData[year]).sort((a, b) => {
+                    const classOrder = ['nursery', 'lkg', 'ukg', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+                    const aIndex = classOrder.indexOf(a.toLowerCase());
+                    const bIndex = classOrder.indexOf(b.toLowerCase());
+                    if (aIndex === -1) return 1;
+                    if (bIndex === -1) return -1;
+                    return aIndex - bIndex;
+                });
+
+                sortedClasses.forEach(classCode => {
+                    const classDisplay = classCode === 'nursery' ? 'Nursery' : classCode === 'lkg' ? 'LKG' : classCode === 'ukg' ? 'UKG' : `Class ${classCode}`;
+                    html += `<h4 style="background: #f1f5f9; padding: 0.75rem 1rem; margin: 0; border-left: 4px solid #6366f1;">${classDisplay}</h4>`;
+                    html += `<div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 1rem;">
+                            <thead><tr style="background: #f8fafc;">
+                                <th style="padding: 0.75rem; text-align: left; border: 1px solid #e5e7eb;">Code</th>
+                                <th style="padding: 0.75rem; text-align: left; border: 1px solid #e5e7eb;">Name</th>
+                                <th style="padding: 0.75rem; text-align: center; border: 1px solid #e5e7eb;">Roll</th>
+                                <th style="padding: 0.75rem; text-align: left; border: 1px solid #e5e7eb;">Father Name</th>
+                                <th style="padding: 0.75rem; text-align: right; border: 1px solid #e5e7eb;">Total Fee</th>
+                                <th style="padding: 0.75rem; text-align: right; border: 1px solid #e5e7eb;">Paid</th>
+                                <th style="padding: 0.75rem; text-align: right; border: 1px solid #e5e7eb;">Due</th>
+                                <th style="padding: 0.75rem; text-align: center; border: 1px solid #e5e7eb;">Status</th>
+                                <th style="padding: 0.75rem; text-align: center; border: 1px solid #e5e7eb;">Actions</th>
+                            </tr></thead>
+                            <tbody>`;
+
+                    groupedData[year][classCode].sort((a, b) => parseInt(a.studentRoll) - parseInt(b.studentRoll)).forEach(cert => {
+                        const status = cert.remainingDue === 0 ? 'Paid' : cert.amountPaid > 0 ? 'Partial' : 'Unpaid';
+                        const statusColor = cert.remainingDue === 0 ? '#10b981' : cert.amountPaid > 0 ? '#f59e0b' : '#ef4444';
+                        const statusBg = cert.remainingDue === 0 ? '#f0fdf4' : cert.amountPaid > 0 ? '#fef3c7' : '#fef2f2';
+
+                        html += `<tr>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb;"><strong>${cert.studentCode}</strong></td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">${cert.studentName}</td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: center; font-weight: 600;">${cert.studentRoll}</td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">${cert.fatherName}</td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: right;">₹${cert.totalFee.toLocaleString()}</td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: right; color: #10b981;">₹${cert.amountPaid.toLocaleString()}</td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: right; color: #ef4444;">₹${cert.remainingDue.toLocaleString()}</td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: center;">
+                                <span style="background: ${statusBg}; color: ${statusColor}; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">${status}</span>
+                            </td>
+                            <td style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: center;">
+                                <button onclick="downloadFeeCertificate('${cert.studentCode}', '${year}', '${classCode}')" style="background: #3b82f6; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600;">Download</button>
+                            </td>
+                        </tr>`;
+                    });
+
+                    html += `</tbody></table></div>`;
+                });
+
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        async function downloadFeeCertificate(studentCode, year, classCode) {
+            try {
+                const response = await fetch(`${API_BASE}/admin/fee-certificates`);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                const groupedData = await response.json();
+                let certificate = null;
+                if (groupedData[year] && groupedData[year][classCode]) {
+                    certificate = groupedData[year][classCode].find(c => c.studentCode === studentCode);
+                }
+                if (!certificate) {
+                    showNotification('Certificate not found', 'error');
+                    return;
+                }
+                generateCertificatePDF(certificate);
+            } catch (error) {
+                console.error('Error fetching certificate:', error);
+                showNotification('Error loading certificate for download', 'error');
+            }
+        }
+
+        function generateCertificatePDF(certificate) {
+            const currentDate = new Date().toLocaleDateString('en-IN');
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Fee Certificate - ${certificate.studentName}</title>
+                        <style>
+                            body { font-family: 'Times New Roman', serif; margin: 0; padding: 20px; background: white; }
+                            .certificate-container { border: 3px solid #2c3e50; padding: 40px; background: white; }
+                            .certificate-header { border-bottom: 3px solid #2c3e50; padding-bottom: 20px; margin-bottom: 30px; text-align: center; }
+                            .header-content { display: flex; align-items: center; gap: 30px; margin-bottom: 20px; }
+                            .school-logo { width: 120px; height: 120px; object-fit: contain; border-radius: 10px; flex-shrink: 0; }
+                            .school-info { flex: 1; text-align: left; }
+                            .school-name { font-size: 28px; font-weight: bold; margin: 0; color: #2c3e50; }
+                            .school-address { margin: 10px 0; font-size: 14px; color: #666; }
+                            .certificate-title { font-size: 24px; color: #2c3e50; margin: 20px 0 0 0; text-align: center; text-decoration: underline; }
+                            .certificate-section { margin-bottom: 25px; }
+                            .certificate-section h3 { border-bottom: 1px solid #2c3e50; padding-bottom: 5px; }
+                            .certificate-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                            .certificate-table th, .certificate-table td { border: 1px solid #2c3e50; padding: 12px; text-align: left; }
+                            .certificate-table th { background-color: #ecf0f1; font-weight: bold; }
+                            .certificate-footer { text-align: right; margin-top: 40px; }
+                            .signature-line { border-top: 2px solid #2c3e50; width: 200px; margin: 0 0 5px auto; }
+                            .signature-text { margin: 5px 0; font-size: 12px; }
+                            @media print { body { padding: 0; } }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="certificate-container">
+                            <div class="certificate-header">
+                                <div class="header-content">
+                                    <img src="logo.png" alt="School Logo" class="school-logo" onerror="this.style.display='none'">
+                                    <div class="school-info">
+                                        <h1 class="school-name">VISWA BHARATHI HIGH SCHOOL</h1>
+                                        <p class="school-address">NEHRU ROAD, PRODDATUR-516 360. Kadapa Dist. (A.P.)</p>
+                                        <p class="school-address">Cell: 6301444214, 8555950709</p>
+                                    </div>
+                                </div>
+                                <h2 class="certificate-title">FEE CERTIFICATE</h2>
+                            </div>
+                            <div class="certificate-body">
+                                <div class="certificate-section">
+                                    <p><strong>Certificate No:</strong> FC${certificate.id || Date.now()}</p>
+                                    <p><strong>Date of Issue:</strong> ${currentDate}</p>
+                                    <p><strong>Academic Year:</strong> ${certificate.academicYear}</p>
+                                </div>
+                                <div class="certificate-section">
+                                    <h3>STUDENT DETAILS</h3>
+                                    <p><strong>Student Name:</strong> ${certificate.studentName}</p>
+                                    <p><strong>Student Code:</strong> ${certificate.studentCode}</p>
+                                    <p><strong>Roll Number:</strong> ${certificate.studentRoll}</p>
+                                    <p><strong>Father's Name:</strong> ${certificate.fatherName}</p>
+                                    <p><strong>Class:</strong> ${certificate.studentClass}</p>
+                                </div>
+                                <div class="certificate-section">
+                                    <h3>FEE DETAILS</h3>
+                                    <table class="certificate-table">
+                                        <tr>
+                                            <th>Description</th>
+                                            <th>Amount (₹)</th>
+                                        </tr>
+                                        <tr>
+                                            <td>Total Fee Amount</td>
+                                            <td>${certificate.totalFee.toFixed(2)}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Amount Paid</td>
+                                            <td>${certificate.amountPaid.toFixed(2)}</td>
+                                        </tr>
+                                        <tr style="background-color: #ecf0f1; font-weight: bold;">
+                                            <td>Remaining Due</td>
+                                            <td style="color: ${certificate.remainingDue > 0 ? '#e74c3c' : '#27ae60'};">${certificate.remainingDue.toFixed(2)}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="certificate-section">
+                                    <p><strong>Remarks:</strong> ${certificate.remarks || 'N/A'}</p>
+                                    <p><strong>Generated By:</strong> ${certificate.generatedBy === 'receptionist' ? 'Receptionist' : 'Admin'}</p>
+                                </div>
+                                <div class="certificate-footer">
+                                    <div class="signature-line"></div>
+                                    <p class="signature-text">Correspondent</p>
+                                    <p class="signature-text"><strong>Viswabharathi School</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+            setTimeout(() => printWindow.print(), 250);
+        }
+
+        // ===== QR CODE FUNCTIONS =====
+        
+        function showQRGenerator() {
+            document.getElementById('qrSection').style.display = 'block';
+            document.getElementById('qrSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideQRGenerator() {
+            document.getElementById('qrSection').style.display = 'none';
+            document.getElementById('qrType').value = '';
+            document.getElementById('qrStudentCode').value = '';
+            document.getElementById('qrStudentName').value = '';
+            document.getElementById('qrDisplay').innerHTML = '';
+            document.getElementById('studentQRForm').style.display = 'none';
+        }
+
+        function updateQRForm() {
+            const qrType = document.getElementById('qrType').value;
+            const studentForm = document.getElementById('studentQRForm');
+            if (qrType && qrType !== 'common') {
+                studentForm.style.display = 'block';
+            } else {
+                studentForm.style.display = 'none';
+            }
+        }
+
+        function generateQRCode() {
+            const qrType = document.getElementById('qrType').value;
+            if (!qrType) {
+                alert('Please select a QR type');
+                return;
+            }
+            const currentDomain = window.location.origin;
+            let qrUrl = '';
+            let displayName = '';
+            if (qrType === 'common') {
+                qrUrl = `${currentDomain}/schoollogin.html`;
+                displayName = 'Common Login';
+            } else {
+                const code = document.getElementById('qrStudentCode').value.trim().toUpperCase();
+                const name = document.getElementById('qrStudentName').value.trim();
+                if (!code) {
+                    alert('Please enter student code');
+                    return;
+                }
+                displayName = name || `${qrType.toUpperCase()} Student`;
+                qrUrl = `${currentDomain}/schoollogin.html?role=student&code=${encodeURIComponent(code)}`;
+            }
+            const qrDisplay = document.getElementById('qrDisplay');
+            const qrId = 'qr_' + Date.now();
+            const qrCard = `<div style="background: white; border-radius: 15px; padding: 2rem; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                <h3 style="margin-bottom: 1rem; color: #374151;">${displayName}</h3>
+                <div style="margin: 1.5rem 0; padding: 1rem; background: #f8fafc; border-radius: 10px;">
+                    <canvas id="${qrId}"></canvas>
+                </div>
+                <button onclick="downloadQR('${qrId}', '${displayName}')" style="background: #10b981; color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 600;">Download QR</button>
+            </div>`;
+            qrDisplay.innerHTML = qrCard;
+            setTimeout(() => {
+                if (typeof QRious !== 'undefined') {
+                    new QRious({
+                        element: document.getElementById(qrId),
+                        value: qrUrl,
+                        size: 200,
+                        level: 'M',
+                        background: 'white',
+                        foreground: '#1f2937'
+                    });
+                }
+            }, 100);
+        }
+
+        function downloadQR(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.download = filename + '.png';
+                link.href = url;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }, 'image/png');
+        }
+
+
+
+        // Initialize on page load
+        window.onload = function() {
+            console.log('Admin Dashboard loaded successfully');
+        };
+    </script>
+</body>
+</html>
+</html>
